@@ -1,0 +1,10 @@
+pandas
+numpy
+matplotlib
+scikit-learn
+mlflow
+joblib
+dvc
+fastapi
+uvicorn
+httpx
