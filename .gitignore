@@ -4,5 +4,3 @@ __pycache__/
 *.pkl
 mlruns/
 mlflow.db
-config.bat
-node_modules
