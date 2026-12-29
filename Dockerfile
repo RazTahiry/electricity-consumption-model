@@ -25,5 +25,7 @@ RUN mkdir -p data \
 EXPOSE 8000
 
 # Commande lancée au démarrage du conteneur.
+# ${PORT:-8000} : les hébergeurs (Render...) imposent le port via la variable
+# d'environnement PORT ; en local elle n'existe pas, donc on retombe sur 8000.
 # 0.0.0.0 est indispensable : sinon l'API n'est pas joignable depuis l'extérieur du conteneur.
-CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
