@@ -39,6 +39,11 @@ jobs:
       - name: Entraîner le modèle
         run: python src/train.py
 
+      # 5bis. Réentraînement sur les nouvelles données : si le modèle v2 est meilleur, il
+      # remplace model.pkl. Les tests ci-dessous valident donc le modèle qui sera déployé.
+      - name: Réentraîner le modèle
+        run: python src/retrain.py
+
       # 6. Lance les tests automatisés.
       - name: Lancer les tests
         run: python -m pytest src/test_main.py -v
