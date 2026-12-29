@@ -22,9 +22,9 @@ df = pd.DataFrame({"datetime": date_range})
 
 # --- 2. Variables calendaires ---
 df["heure"] = df["datetime"].dt.hour
-df["jour_semaine"] = df["datetime"].dt.dayofweek
+df["jour_semaine"] = df["datetime"].dt.day_of_week
 df["mois"] = df["datetime"].dt.month
-df["jour_annee"] = df["datetime"].dt.dayofyear
+df["jour_annee"] = df["datetime"].dt.day_of_year
 df["est_weekend"] = df["jour_semaine"].isin([5, 6]).astype(int)
 
 jours_feries = pd.to_datetime([

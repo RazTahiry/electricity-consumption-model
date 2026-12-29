@@ -42,3 +42,7 @@ jobs:
       # 6. Lance les tests automatisés.
       - name: Lancer les tests
         run: python -m pytest src/test_main.py -v
+
+      # 7. Vérifie que l'image Docker se construit sans erreur.
+      - name: Construire l'image Docker
+        run: docker build -t electricity-api .
