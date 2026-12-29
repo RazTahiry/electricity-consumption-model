@@ -9,6 +9,8 @@ Colab ni d'un notebook.
 Usage : python src/generate_data.py
 """
 
+import os
+
 import numpy as np
 import pandas as pd
 
@@ -55,5 +57,6 @@ df["consommation_kwh"] = (
 ).clip(lower=0.5).round(2)
 
 # --- 5. Sauvegarde ---
+os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
 df.to_csv(OUTPUT_PATH, index=False)
 print(f"Données générées : {df.shape[0]} lignes -> {OUTPUT_PATH}")

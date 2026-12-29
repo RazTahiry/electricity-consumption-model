@@ -15,11 +15,13 @@ COPY src/ ./src/
 # MLflow cherche Git pour noter la version du code ; il n'y en a pas dans l'image, on coupe l'alerte.
 ENV GIT_PYTHON_REFRESH=quiet
 
-# 3) model.pkl et les données ne sont pas dans Git : on les génère pendant le
+# 3) Pipeline complet : données -> modèle v1 -> réentraînement (v2 promu s'il est meilleur).
+#    model.pkl et les données ne sont pas dans Git : on les génère pendant le
 #    build, avec les mêmes scripts que la CI (seed fixé = résultat reproductible).
 RUN mkdir -p data \
     && python src/generate_data.py \
-    && python src/train.py
+    && python src/train.py \
+    && python src/retrain.py
 
 # Port sur lequel l'API écoute
 EXPOSE 8000
