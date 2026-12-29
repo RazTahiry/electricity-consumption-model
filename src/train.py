@@ -120,7 +120,7 @@ def train_and_log(run_name, model, features, is_linear):
             ):
                 print(f"  {feature:20s} : {imp:.4f}")
 
-        mlflow.sklearn.log_model(model, "model")
+        mlflow.sklearn.log_model(model, "model", serialization_format="cloudpickle")
         return model, r2
 
 

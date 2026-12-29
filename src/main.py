@@ -8,8 +8,6 @@ Lancement local : uvicorn src.main:app --reload
 Documentation interactive générée automatiquement : http://127.0.0.1:8000/docs
 """
 
-import utils.transport
-import utils.session
 import joblib
 import pandas as pd
 from fastapi import FastAPI
